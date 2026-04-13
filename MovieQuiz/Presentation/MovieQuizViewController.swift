@@ -2,11 +2,11 @@ import UIKit
 
 final class MovieQuizViewController: UIViewController {
     
-    @IBOutlet private var imageView: UIImageView!
-    @IBOutlet private var textLabel: UILabel!
-    @IBOutlet private var counterLabel: UILabel!
-    @IBOutlet weak var noButton: UIButton!
-    @IBOutlet weak var yesButton: UIButton!
+    @IBOutlet private weak var imageView: UIImageView!
+    @IBOutlet private weak var textLabel: UILabel!
+    @IBOutlet private weak var counterLabel: UILabel!
+    @IBOutlet private weak var noButton: UIButton!
+    @IBOutlet private weak var yesButton: UIButton!
     
     private var questionsAmount: Int = 10
     private var questionFactory: QuestionFactoryProtocol?
@@ -18,42 +18,9 @@ final class MovieQuizViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        let factory = QuestionFactory(delegate: self)
-        self.questionFactory = factory
-        setButtonsEnabled(true)
-        questionFactory?.requestNextQuestion()
-    }
-    
-    @IBAction private func yesButtonClicked(_ sender: UIButton) {
-        setButtonsEnabled(false)
-        guard let currentQuestion = currentQuestion else { return }
-        showResultIndicator(isCorrect: currentQuestion.correctAnswer == true)
-    }
-    
-    @IBAction private func noButtonClicked(_ sender: UIButton) {
-        setButtonsEnabled(false)
-        guard let currentQuestion = currentQuestion else { return }
-        showResultIndicator(isCorrect: currentQuestion.correctAnswer == false)
-    }
-    
-    private func setButtonsEnabled(_ isEnabled: Bool) {
-        yesButton.isEnabled = isEnabled
-        noButton.isEnabled = isEnabled
-    }
-    
-    private func showResultIndicator(isCorrect: Bool) {
-        if isCorrect {
-            correctAnswers += 1
-        }
-        imageView.layer.masksToBounds = true
-        imageView.layer.borderWidth = 8
-        imageView.layer.borderColor = isCorrect ? UIColor.ypGreenIOS.cgColor : UIColor.ypRedIOS.cgColor
-        imageView.layer.cornerRadius = 20
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            guard let self = self else { return }
-            self.showNextQuestionOrResult()
-        }
+        setupFactory()
+        setupUI()
+        requestFirstQuestion()
     }
     
     func show(quiz step: QuizStepViewModel) {
@@ -68,6 +35,51 @@ final class MovieQuizViewController: UIViewController {
             question: model.text,
             questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)")
         return questionStep
+    }
+    
+    @IBAction private func yesButtonClicked(_ sender: UIButton) {
+        handleAnswer(true)
+    }
+    
+    @IBAction private func noButtonClicked(_ sender: UIButton) {
+        handleAnswer(false)
+    }
+    
+    private func handleAnswer(_ answer: Bool) {
+        setButtonsEnabled(false)
+        guard let currentQuestion else { return }
+        showResultIndicator(isCorrect: currentQuestion.correctAnswer == answer)
+    }
+    
+    private func setButtonsEnabled(_ isEnabled: Bool) {
+        yesButton.isEnabled = isEnabled
+        noButton.isEnabled = isEnabled
+    }
+    
+    private func setupFactory() {
+        questionFactory = QuestionFactory(delegate: self)
+    }
+
+    private func setupUI() {
+        setButtonsEnabled(true)
+    }
+
+    private func requestFirstQuestion() {
+        questionFactory?.requestNextQuestion()
+    }
+    
+    private func showResultIndicator(isCorrect: Bool) {
+        if isCorrect {
+            correctAnswers += 1
+        }
+        imageView.layer.masksToBounds = true
+        imageView.layer.borderWidth = 8
+        imageView.layer.borderColor = isCorrect ? UIColor.ypGreenIOS.cgColor : UIColor.ypRedIOS.cgColor
+        imageView.layer.cornerRadius = 20
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            guard let self = self else { return }
+            self.showNextQuestionOrResult()
+        }
     }
     
     private func showNextQuestionOrResult() {
