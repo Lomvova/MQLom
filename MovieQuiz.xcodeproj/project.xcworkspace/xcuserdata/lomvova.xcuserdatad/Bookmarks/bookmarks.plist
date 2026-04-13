@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>top-level-items</key>
+	<array>
+		<dict>
+			<key>destination</key>
+			<dict>
+				<key>location-parameters</key>
+				<dict>
+					<key>Timestamp</key>
+					<string>794514750.8230931</string>
+					<key>XcodeLocation</key>
+					<string>{"Selection":{"Editor":"Xcode3BuildSettingsEditor","Project":"MovieQuiz","Xcode3BuildSettingsEditorLocations":[{"Collapsed Build Property Categories":["User-Defined||ALWAYS_SEARCH_USER_PATHS","User-Defined||ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS","User-Defined||CLANG_ANALYZER_NONNULL","User-Defined||CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION","User-Defined||CLANG_CXX_LANGUAGE_STANDARD","User-Defined||CLANG_ENABLE_MODULES","User-Defined||CLANG_ENABLE_OBJC_ARC","User-Defined||CLANG_ENABLE_OBJC_WEAK","User-Defined||CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING","User-Defined||CLANG_WARN_BOOL_CONVERSION","User-Defined||CLANG_WARN_COMMA","User-Defined||CLANG_WARN_CONSTANT_CONVERSION","User-Defined||CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS","User-Defined||CLANG_WARN_DIRECT_OBJC_ISA_USAGE","User-Defined||CLANG_WARN_DOCUMENTATION_COMMENTS","User-Defined||CLANG_WARN_EMPTY_BODY","User-Defined||CLANG_WARN_ENUM_CONVERSION","User-Defined||CLANG_WARN_INFINITE_RECURSION","User-Defined||CLANG_WARN_INT_CONVERSION","User-Defined||CLANG_WARN_NON_LITERAL_NULL_CONVERSION","User-Defined||CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF","User-Defined||CLANG_WARN_OBJC_LITERAL_CONVERSION","User-Defined||CLANG_WARN_OBJC_ROOT_CLASS","User-Defined||CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER","User-Defined||CLANG_WARN_RANGE_LOOP_ANALYSIS","User-Defined||CLANG_WARN_STRICT_PROTOTYPES","User-Defined||CLANG_WARN_SUSPICIOUS_MOVE","User-Defined||CLANG_WARN_UNGUARDED_AVAILABILITY","User-Defined||CLANG_WARN_UNREACHABLE_CODE","User-Defined||CLANG_WARN__DUPLICATE_METHOD_MATCH","User-Defined||COPY_PHASE_STRIP","User-Defined||ENABLE_STRICT_OBJC_MSGSEND","User-Defined||ENABLE_USER_SCRIPT_SANDBOXING","User-Defined||GCC_C_LANGUAGE_STANDARD","User-Defined||GCC_DYNAMIC_NO_PIC","User-Defined||GCC_NO_COMMON_BLOCKS","User-Defined||GCC_WARN_ABOUT_RETURN_TYPE","User-Defined||GCC_WARN_UNDECLARED_SELECTOR","User-Defined||GCC_WARN_UNINITIALIZED_AUTOS","User-Defined||GCC_WARN_UNUSED_FUNCTION","User-Defined||GCC_WARN_UNUSED_VARIABLE","User-Defined||MTL_FAST_MATH","User-Defined||SDKROOT","User-Defined||STRING_CATALOG_GENERATE_SYMBOLS"],"Selected Build Properties":["User-Defined||IPHONEOS_DEPLOYMENT_TARGET"],"Xcode3BuildPropertyNameDisplayMode":1,"Xcode3BuildPropertyValueDisplayMode":0,"Xcode3BuildSettingsEditorDisplayMode":0,"Xcode3BuildSettingsEditorMode":0}]}}</string>
+				</dict>
+				<key>rebasable-url</key>
+				<dict>
+					<key>base</key>
+					<string>workspace</string>
+					<key>payload</key>
+					<dict>
+						<key>relative-path</key>
+						<string>MovieQuiz.xcodeproj</string>
+					</dict>
+				</dict>
+				<key>type</key>
+				<string>Xcode3ProjectDocumentLocation</string>
+			</dict>
+			<key>title</key>
+			<string>MovieQuiz Build Settings</string>
+			<key>type</key>
+			<string>bookmark</string>
+		</dict>
+	</array>
+</dict>
+</plist>
