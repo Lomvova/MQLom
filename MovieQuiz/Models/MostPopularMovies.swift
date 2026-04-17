@@ -22,6 +22,6 @@ struct MostPopularMovie: Codable {
     private enum CodingKeys: String, CodingKey {
         case title = "fullTitle"
         case rating = "imDbRating"
-        case imageURL = "Image"
+        case imageURL = "image"
     }
 }

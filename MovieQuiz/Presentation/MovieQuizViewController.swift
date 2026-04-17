@@ -25,6 +25,8 @@ final class MovieQuizViewController: UIViewController {
         imageView.layer.cornerRadius = 20
         questionFactory = QuestionFactory(moviesLoader: MoviesLoader(), delegate: self)
         statisticService = StatisticService()
+        showLoadingIndicator()
+        questionFactory?.loadData()
     }
     
     // MARK: - Public Methods
