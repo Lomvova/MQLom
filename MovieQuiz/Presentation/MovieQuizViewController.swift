@@ -1,6 +1,6 @@
 import UIKit
 
-final class MovieQuizViewController: UIViewController {
+final class MovieQuizViewController: UIViewController, MovieQuizViewControllerProtocol {
     
     // MARK: - IBOutlets
     @IBOutlet private weak var imageView: UIImageView!
@@ -9,160 +9,95 @@ final class MovieQuizViewController: UIViewController {
     @IBOutlet private weak var noButton: UIButton!
     @IBOutlet private weak var yesButton: UIButton!
     @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
-
+    
     // MARK: - Properties
-    private var questionsAmount: Int = 10
-    private var questionFactory: QuestionFactoryProtocol?
     private var alertPresenter = AlertPresenter()
-    private var statisticService: StatisticServiceProtocol = StatisticService()
-    internal var currentQuestion: QuizQuestion?
-    private var currentQuestionIndex = 0
-    private var correctAnswers = 0
+    private lazy var presenter = MovieQuizPresenter(viewController: self)
     
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        imageView.layer.cornerRadius = 20
-        questionFactory = QuestionFactory(moviesLoader: MoviesLoader(), delegate: self)
-        statisticService = StatisticService()
-        showLoadingIndicator()
-        questionFactory?.loadData()
+        setupUI()
+        hideLoadingIndicator()
+        presenter = MovieQuizPresenter(viewController: self)
     }
     
     // MARK: - Public Methods
     func show(quiz step: QuizStepViewModel) {
-        imageView.image = step.image
+        setButtonsEnabled(true)
+        imageView.layer.borderColor = UIColor.clear.cgColor
+        imageView.image = UIImage(data: step.image) ?? UIImage()
         textLabel.text = step.question
         counterLabel.text = step.questionNumber
     }
     
-    func convert(model: QuizQuestion) -> QuizStepViewModel {
-        return QuizStepViewModel(
-            image: UIImage(data: model.image) ?? UIImage(),
-            question: model.text,
-            questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)")
-    }
-    
-    func didLoadDataFromServer() {
+    func hideLoadingIndicator() {
         activityIndicator.isHidden = true
-            questionFactory?.requestNextQuestion()
     }
     
-    func didFailToLoadData(with error: Error) {
+    func showNetworkError(message: String) {
         hideLoadingIndicator()
-        showNetworkAlert(message: error.localizedDescription)
+
+        let alert = UIAlertController(
+            title: "Ошибка",
+            message: message,
+            preferredStyle: .alert)
+
+            let action = UIAlertAction(title: "Попробовать ещё раз",
+            style: .default) { [weak self] _ in
+                guard let self = self else { return }
+
+                self.presenter.restartGame()
+            }
+
+        alert.addAction(action)
     }
     
-    // MARK: - Actions
-    @IBAction private func yesButtonClicked(_ sender: UIButton) {
-        handleAnswer(true)
-    }
-    
-    @IBAction private func noButtonClicked(_ sender: UIButton) {
-        handleAnswer(false)
-    }
-    
-    // MARK: - Private Methods
-    private func handleAnswer(_ answer: Bool) {
-        setButtonsEnabled(false)
-        guard let currentQuestion else { return }
-        showResultIndicator(isCorrect: currentQuestion.correctAnswer == answer)
-    }
-    
-    private func setButtonsEnabled(_ isEnabled: Bool) {
-        yesButton.isEnabled = isEnabled
-        noButton.isEnabled = isEnabled
-    }
-    
-    private func setupUI() {
-        setButtonsEnabled(true)
-    }
-    
-    private func requestFirstQuestion() {
-        questionFactory?.requestNextQuestion()
-    }
-    
-    private func showResultIndicator(isCorrect: Bool) {
-        if isCorrect {
-            correctAnswers += 1
-        }
+    func highlightImageBorder(isCorrectAnswer: Bool) {
         imageView.layer.masksToBounds = true
         imageView.layer.borderWidth = 8
-        imageView.layer.borderColor = isCorrect ? UIColor.ypGreenIOS.cgColor : UIColor.ypRedIOS.cgColor
-        imageView.layer.cornerRadius = 20
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            guard let self = self else { return }
-            self.showNextQuestionOrResult()
-        }
+        imageView.layer.borderColor = isCorrectAnswer ? UIColor.ypGreenIOS.cgColor : UIColor.ypRedIOS.cgColor
     }
     
-    private func showNextQuestionOrResult() {
-        if currentQuestionIndex == questionsAmount - 1 {
-            statisticService.store(correct: correctAnswers,
-                                   total: questionsAmount)
-            
-            let text = "Ваш результат: \(correctAnswers)/\(questionsAmount)"
-            let viewModel = QuizResultsViewModel(
-                title: "Этот раунд окончен!",
-                text: text,
-                buttonText: "Сыграть ещё раз")
-            imageView.layer.borderWidth = 0
-            show(quiz: viewModel)
-        } else {
-            currentQuestionIndex += 1
-            imageView.layer.borderWidth = 0
-            questionFactory?.requestNextQuestion()
-            setButtonsEnabled(true)
-            
-        }
-    }
-    private func show(quiz result: QuizResultsViewModel) {
-        let message = """
-            \(result.text)
-            Количество сыгранных квизов: \(statisticService.gamesCount)
-            Рекорд: \(statisticService.bestGame.correct)/\(statisticService.bestGame.total) (\(statisticService.bestGame.date.dateTimeString))
-            Средняя точность: \(String(format: "%.2f", statisticService.totalAccuracy))%
-            """
-        
-        let model = AlertModel(
-            title: result.title,
-            message: message,
-            buttonText: result.buttonText
-        ) { [weak self] in
-            guard let self else { return }
-            
-            DispatchQueue.main.async {
-                self.currentQuestionIndex = 0
-                self.correctAnswers = 0
-                self.currentQuestion = nil
-                
-                self.imageView.layer.borderWidth = 0
-                self.setButtonsEnabled(true)
-                self.questionFactory?.requestNextQuestion()
-            }
-        }
-        alertPresenter.show(in: self, model: model)
-    }
-    
-    private func showLoadingIndicator() {
+    func showLoadingIndicator() {
         activityIndicator.isHidden = false
         activityIndicator.startAnimating()
     }
     
-    private func hideLoadingIndicator() {
-        activityIndicator.isHidden = true
+    func show(quiz result: QuizResultsViewModel) {
+        let alert = UIAlertController(
+                    title: result.title,
+                    message: result.text,
+                    preferredStyle: .alert)
+
+                    let action = UIAlertAction(title: result.buttonText, style: .default) { [weak self] _ in
+                        guard let self = self else { return }
+
+                        self.presenter.restartGame()
+                    }
+
+                alert.addAction(action)
+
+                self.present(alert, animated: true, completion: nil)
     }
     
-    private func showNetworkAlert(message: String) {
-        hideLoadingIndicator()
-        
-        let model = AlertModel(title: "Ошибка", message: message, buttonText: "Попробовать еще раз") { [weak self] in
-            guard let self = self else { return }
-            
-            self.currentQuestionIndex = 0
-            self.correctAnswers = 0
-            self.questionFactory?.requestNextQuestion()
-        }
-        alertPresenter.show(in: self, model: model)
+    func setButtonsEnabled(_ isEnabled: Bool) {
+        yesButton.isEnabled = isEnabled
+        noButton.isEnabled = isEnabled
+    }
+    
+    // MARK: - Actions
+    @IBAction private func yesButtonClicked(_ sender: UIButton) {
+        presenter.yesButtonClicked()
+    }
+    
+    @IBAction private func noButtonClicked(_ sender: UIButton) {
+        presenter.noButtonClicked()
+    }
+    
+    private func setupUI() {
+        imageView.layer.cornerRadius = 20
+        imageView.layer.masksToBounds = true
     }
 }
+
