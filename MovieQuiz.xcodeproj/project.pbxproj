@@ -17,7 +17,7 @@
 		AD77F5742857F8810062FB14 /* Date+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD77F5732857F8810062FB14 /* Date+Extensions.swift */; };
 		AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD7AFA542836189F00399704 /* Array+Extensions.swift */; };
 		BA200A252F8409B5006DA501 /* QuestionFactoryDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA200A242F8409B5006DA501 /* QuestionFactoryDelegate.swift */; };
-		BA200A272F841AED006DA501 /* ResultAlertPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA200A262F841AED006DA501 /* ResultAlertPresenter.swift */; };
+		BA200A272F841AED006DA501 /* AlertPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA200A262F841AED006DA501 /* AlertPresenter.swift */; };
 		BA200A292F841CA3006DA501 /* AlertModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA200A282F841CA3006DA501 /* AlertModel.swift */; };
 		BA58C8012F8A99F80036EACC /* MovieQuizViewController+QuestionFactoryDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA58C8002F8A99F80036EACC /* MovieQuizViewController+QuestionFactoryDelegate.swift */; };
 		BA61EC352F881740003FC1B9 /* StatisticServiceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA61EC342F881740003FC1B9 /* StatisticServiceProtocol.swift */; };
@@ -28,6 +28,9 @@
 		BA9294862F78171900A6DE78 /* QuizResultsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9294852F78171900A6DE78 /* QuizResultsViewModel.swift */; };
 		BA9294882F78172800A6DE78 /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9294872F78172800A6DE78 /* QuizQuestion.swift */; };
 		BA92948A2F7D806D00A6DE78 /* QuestionFactoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA9294892F7D806D00A6DE78 /* QuestionFactoryProtocol.swift */; };
+		BAB6982D2F91393E00252E5A /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB6982C2F91393E00252E5A /* NetworkClient.swift */; };
+		BAB6982F2F913C5500252E5A /* MostPopularMovies.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB6982E2F913C5500252E5A /* MostPopularMovies.swift */; };
+		BAB698312F913DF300252E5A /* MoviesLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAB698302F913DF300252E5A /* MoviesLoader.swift */; };
 		BAC7E8722F5B5AB90053DD88 /* YS Display-Medium .ttf in Resources */ = {isa = PBXBuildFile; fileRef = BAC7E8712F5B5AB90053DD88 /* YS Display-Medium .ttf */; };
 		BAC7E8732F5B5AB90053DD88 /* YS Display-Bold .ttf in Resources */ = {isa = PBXBuildFile; fileRef = BAC7E8702F5B5AB90053DD88 /* YS Display-Bold .ttf */; };
 /* End PBXBuildFile section */
@@ -45,7 +48,7 @@
 		AD77F5732857F8810062FB14 /* Date+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extensions.swift"; sourceTree = "<group>"; };
 		AD7AFA542836189F00399704 /* Array+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Extensions.swift"; sourceTree = "<group>"; };
 		BA200A242F8409B5006DA501 /* QuestionFactoryDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryDelegate.swift; sourceTree = "<group>"; };
-		BA200A262F841AED006DA501 /* ResultAlertPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultAlertPresenter.swift; sourceTree = "<group>"; };
+		BA200A262F841AED006DA501 /* AlertPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertPresenter.swift; sourceTree = "<group>"; };
 		BA200A282F841CA3006DA501 /* AlertModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertModel.swift; sourceTree = "<group>"; };
 		BA58C8002F8A99F80036EACC /* MovieQuizViewController+QuestionFactoryDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MovieQuizViewController+QuestionFactoryDelegate.swift"; sourceTree = "<group>"; };
 		BA61EC342F881740003FC1B9 /* StatisticServiceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticServiceProtocol.swift; sourceTree = "<group>"; };
@@ -56,6 +59,9 @@
 		BA9294852F78171900A6DE78 /* QuizResultsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizResultsViewModel.swift; sourceTree = "<group>"; };
 		BA9294872F78172800A6DE78 /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 		BA9294892F7D806D00A6DE78 /* QuestionFactoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryProtocol.swift; sourceTree = "<group>"; };
+		BAB6982C2F91393E00252E5A /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
+		BAB6982E2F913C5500252E5A /* MostPopularMovies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MostPopularMovies.swift; sourceTree = "<group>"; };
+		BAB698302F913DF300252E5A /* MoviesLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoviesLoader.swift; sourceTree = "<group>"; };
 		BAC7E8702F5B5AB90053DD88 /* YS Display-Bold .ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Bold .ttf"; sourceTree = "<group>"; };
 		BAC7E8712F5B5AB90053DD88 /* YS Display-Medium .ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium .ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -79,6 +85,7 @@
 				BA9294872F78172800A6DE78 /* QuizQuestion.swift */,
 				BA9294852F78171900A6DE78 /* QuizResultsViewModel.swift */,
 				BA9294832F78170700A6DE78 /* QuizStepViewModel.swift */,
+				BAB6982E2F913C5500252E5A /* MostPopularMovies.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -92,6 +99,8 @@
 				BA9294892F7D806D00A6DE78 /* QuestionFactoryProtocol.swift */,
 				BA61EC362F881DFD003FC1B9 /* StatisticService.swift */,
 				BA61EC342F881740003FC1B9 /* StatisticServiceProtocol.swift */,
+				BAB6982C2F91393E00252E5A /* NetworkClient.swift */,
+				BAB698302F913DF300252E5A /* MoviesLoader.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -101,7 +110,7 @@
 			children = (
 				AD1ABAB52831907B00B3E448 /* MovieQuizViewController.swift */,
 				AD1ABAB72831907B00B3E448 /* Main.storyboard */,
-				BA200A262F841AED006DA501 /* ResultAlertPresenter.swift */,
+				BA200A262F841AED006DA501 /* AlertPresenter.swift */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -232,8 +241,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BAB6982D2F91393E00252E5A /* NetworkClient.swift in Sources */,
 				BA58C8012F8A99F80036EACC /* MovieQuizViewController+QuestionFactoryDelegate.swift in Sources */,
 				AD5EE5DE284D7887003966EF /* UIColor+Extensions.swift in Sources */,
+				BAB6982F2F913C5500252E5A /* MostPopularMovies.swift in Sources */,
 				AD7AFA552836189F00399704 /* Array+Extensions.swift in Sources */,
 				BA92948A2F7D806D00A6DE78 /* QuestionFactoryProtocol.swift in Sources */,
 				BA200A252F8409B5006DA501 /* QuestionFactoryDelegate.swift in Sources */,
@@ -241,7 +252,7 @@
 				AD1ABAB62831907B00B3E448 /* MovieQuizViewController.swift in Sources */,
 				BA9294842F78170700A6DE78 /* QuizStepViewModel.swift in Sources */,
 				BA9294882F78172800A6DE78 /* QuizQuestion.swift in Sources */,
-				BA200A272F841AED006DA501 /* ResultAlertPresenter.swift in Sources */,
+				BA200A272F841AED006DA501 /* AlertPresenter.swift in Sources */,
 				BA61EC352F881740003FC1B9 /* StatisticServiceProtocol.swift in Sources */,
 				BA61EC372F881DFD003FC1B9 /* StatisticService.swift in Sources */,
 				BA9294822F780B5900A6DE78 /* QuestionFactory.swift in Sources */,
@@ -250,6 +261,7 @@
 				AD1ABAB22831907B00B3E448 /* AppDelegate.swift in Sources */,
 				BA9294862F78171900A6DE78 /* QuizResultsViewModel.swift in Sources */,
 				AD1ABAB42831907B00B3E448 /* SceneDelegate.swift in Sources */,
+				BAB698312F913DF300252E5A /* MoviesLoader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
