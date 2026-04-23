@@ -1,8 +1,12 @@
 import Foundation
 
-struct NetworkClient {
+protocol NetworkRouting {
+    func fetch(url: URL, handler: @escaping (Result<Data, Error>) -> Void)
+}
 
-    private enum NetworkError: Error {
+struct NetworkClient: NetworkRouting {
+    
+    enum NetworkError: Error {
         case codeError
     }
     
@@ -13,17 +17,14 @@ struct NetworkClient {
                 handler(.failure(error))
                 return
             }
-            
             if let response = response as? HTTPURLResponse,
-                response.statusCode < 200 || response.statusCode >= 300 {
+               response.statusCode < 200 && response.statusCode >= 300 {
                 handler(.failure(NetworkError.codeError))
                 return
             }
-            
             guard let data = data else { return }
             handler(.success(data))
         }
-        
         task.resume()
     }
 }
